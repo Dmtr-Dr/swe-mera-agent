@@ -1,0 +1,94 @@
+{
+  "variant": "v90_siblings_languages",
+  "version": "0.2.0-v90-siblings-languages",
+  "change": "v88 + sibling check for JS/TS, Java, Kotlin, C#, Scala, Swift, Rust, Ruby, C/C++, Elixir, Lua (v63-v88: only Go, Python, PHP; Stage III adds Languages 1 and 2); behaviour on .go/.py/.php unchanged",
+  "entrypoint": "custom_agent.react_bash_agent:ReactBashAgent",
+  "parent": {
+    "variant": "v9_qwen38",
+    "path": "experiments/swe_mera/stage2/swe_mera_stage2_v9_qwen38",
+    "version": "0.2.0-v9-qwen38",
+    "observed_scores": [
+      0.3208,
+      0.283
+    ]
+  },
+  "v9_diff_sha256": "a4ba6bab54790e899290cd9d52a4811fe96fefb86a8a19dbdca534f5ae95b33d",
+  "model": {
+    "id": "Qwen/Qwen3.8-27B-FP8",
+    "revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+    "served_name": "qwen38-27b-chat"
+  },
+  "image": {
+    "tag": "vllm/vllm-openai:v0.31.0",
+    "digest": "sha256:c1c9f6fd5c109ba7f0546a59f5b2f15fb87f64c77782e90a27b648b42a8e67c3"
+  },
+  "inference_parent": null,
+  "inference_args": [
+    "/models/Qwen3.8-27B-FP8",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--api-key",
+    "dummy",
+    "--enable-prefix-caching",
+    "--enable-prompt-tokens-details",
+    "--kv-cache-dtype",
+    "fp8",
+    "--max-model-len",
+    "131072",
+    "--max-num-seqs",
+    "10",
+    "--max-num-batched-tokens",
+    "8192",
+    "--gpu-memory-utilization",
+    "0.90",
+    "--enable-chunked-prefill",
+    "--attention-backend",
+    "flashinfer",
+    "--block-size",
+    "256",
+    "--language-model-only",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder",
+    "--served-model-name",
+    "qwen38-27b-chat",
+    "--data-parallel-size",
+    "2",
+    "--tensor-parallel-size",
+    "1",
+    "--default-chat-template-kwargs",
+    "{\"enable_thinking\":false,\"preserve_thinking\":false}",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  ],
+  "inference_overrides": {
+    "--max-num-seqs": "10",
+    "--max-model-len": "131072",
+    "--data-parallel-size": "2"
+  },
+  "inference_additions": {
+    "--speculative-config": "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  },
+  "inference_extra_downloads": [],
+  "allowed_constant_changes": [],
+  "inference_files_sha256": {
+    "Dockerfile": "4b11e95d33503e9501cd5172d03c1b9962ea3ba5e4692a24391a28c5cf342255",
+    ".dockerignore": "a80a9141c954548148b2acb4ef04adcc1a7cb0131a6c2cba19c5877531cc957c"
+  },
+  "stage2_files_sha256": {
+    "__init__.py": "677057d443c58153f47f30e72d83b3cc8ff0baa686494f0798d9648d3a978f11",
+    "edit_budget.py": "039defafe9c3db960645832adf98126ae8e0cc758695754a0d743decff10f1b1",
+    "edit_nudge.py": "035f6dddf0a6a3b2b1caba9ced54c659449a0bbbbbcf7df8b3d5b72df04fb637",
+    "final_verification.py": "dbdd3cd3d53c9a36ba63dfd53178cb40a6d3672ab5b70b9a54217fea9dd674b4",
+    "instruction_rewrite.py": "d05915df53ece3af1eab968357a6225b9033f38c11b8f2696b6f685382d86fe3",
+    "react_bash_agent.py": "cdb60a9ecfc69c5feb5246b5877355d002c96fb5d47a78f8f394095d8644b509",
+    "sibling_check.py": "a170399752c33105e61c61123d3ace0a634706706abc2c6d27b2f7bd0bee181c",
+    "thinking_policy.py": "e68b940a890baa6481fd99b8630283e750d1cc23ae22ab530a80d54e0199927b"
+  },
+  "gpu_verified": false,
+  "benchmark_verified": false
+}

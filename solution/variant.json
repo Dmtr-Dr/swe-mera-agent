@@ -1,0 +1,25 @@
+{
+  "name": "v90_siblings_languages",
+  "version": "0.2.0-v90-siblings-languages",
+  "change": "v88 + sibling check for JS/TS, Java, Kotlin, C#, Scala, Swift, Rust, Ruby, C/C++, Elixir, Lua (v63-v88: only Go, Python, PHP; Stage III adds Languages 1 and 2); behaviour on .go/.py/.php unchanged",
+  "inference_overrides": {
+    "--max-num-seqs": "10",
+    "--max-model-len": "131072",
+    "--data-parallel-size": "2"
+  },
+  "allowed_constant_changes": [],
+  "thinking": {
+    "mode": "all",
+    "temperature": 1.0
+  },
+  "instruction_rewrite": true,
+  "max_history_steps": 120,
+  "edit_budget": {
+    "status_line": false,
+    "force_edit": true
+  },
+  "sibling_check": true,
+  "inference_additions": {
+    "--speculative-config": "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  }
+}
